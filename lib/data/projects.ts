@@ -57,7 +57,6 @@ export const projects: Project[] = [
       { src: "/projects/alfa-estate/o-kancelari.webp", alt: "Sekce o kanceláři s fotografií makléřů a 16 lety praxe", device: "desktop" },
       { src: "/projects/alfa-estate/caste-dotazy.webp", alt: "Rozbalovací seznam častých dotazů k odhadu ceny nemovitosti", device: "desktop" },
       { src: "/projects/alfa-estate/zaverecna-vyzva.webp", alt: "Závěrečná výzva ke zjištění ceny nemovitosti", device: "desktop" },
-      { src: "/projects/alfa-estate/paticka.webp", alt: "Patička webu s kontakty, službami a lokalitami", device: "desktop" },
     ],
     url: "https://www.odhadnemovitostialfa.cz/",
     featured: true,
