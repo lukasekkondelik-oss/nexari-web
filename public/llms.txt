@@ -9,7 +9,7 @@ Nexari staví na Next.js, TypeScriptu a Tailwind CSS. Nabízí dvě hlavní slu�
 - [Domů](https://nexari.cz/): Přehled služeb, proces spolupráce, o Lukáši Kondelíkovi a kontaktní formulář.
 - [Projekty](https://nexari.cz/projekty): Portfolio realizovaných webů a webových aplikací.
 - [Web pro odhad ceny nemovitosti](https://nexari.cz/projekty/alfa-estate-odhad-nemovitosti): Case study — samostatný lead-gen web pro realitní kancelář ALFA ESTATE V&S Partners.
-- [Web pro realitní makléřku](https://nexari.cz/projekty/realitni-makelka): Case study — prezentační web pro realitní makléřku Romana Reality s nabídkou nemovitostí napojenou na realitní systém Urbium.
+- [Web pro realitní makléřku](https://nexari.cz/projekty/realitni-makelka): Case study — osobní web realitní makléřky Romany Trefné (Romana Reality) s nabídkou nemovitostí, která se třikrát denně sama synchronizuje z realitního systému Urbium.
 - [CRM pro agentury (nexdeals)](https://nexari.cz/projekty/nexdeals-crm): Případová studie — CRM pro agentury od prvního hovoru po dodání a předplatné, postavené za 14 dní s AI agentem, v uzavřeném early accessu.
 
 ## Kontakt a firemní údaje

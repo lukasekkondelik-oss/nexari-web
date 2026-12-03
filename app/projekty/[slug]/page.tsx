@@ -142,7 +142,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
             {project.layers && project.layers.length > 0 && (
               <section className="mt-16 border-t border-line-subtle pt-16">
-                <h2 className="text-display-sm font-bold text-fg-primary">Řešení ve čtyřech vrstvách</h2>
+                <h2 className="text-display-sm font-bold text-fg-primary">{project.layersTitle ?? "Řešení ve čtyřech vrstvách"}</h2>
                 <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
                   {project.layers.map((layer, i) => (
                     <li key={layer.title}>

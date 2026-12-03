@@ -12,4 +12,13 @@ export interface Testimonial {
  * component that renders these hides the whole section when the array is
  * empty, so this list grows in step with real feedback from clients.
  */
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  {
+    slug: "petr-kusebauch",
+    quote:
+      "Paní Trefná bezproblémově zajistila veškeré služby (včetně právních konzultací a přípravy všech potřebných dokladů) při trochu problémovém prodeji částí lesa, takže celá transakce proběhla hladce a pro mne naprosto bez starostí. Moc děkuji.",
+    name: "Ing. Petr Kusebauch",
+    role: "prodej pozemku",
+    projectSlug: "realitni-makelka",
+  },
+];

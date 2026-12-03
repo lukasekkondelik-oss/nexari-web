@@ -28,6 +28,8 @@ export interface Project {
   featured?: boolean;
   /** Case study — key facts shown under the title (client, period, scope). */
   facts?: { label: string; value: string }[];
+  /** Case study — heading above the layers list. Defaults to "Řešení ve čtyřech vrstvách". */
+  layersTitle?: string;
   /** Case study — how the solution is built, split into layers. */
   layers?: { title: string; text: string }[];
   /** Case study — key decisions and why they were made. */
@@ -128,14 +130,59 @@ export const projects: Project[] = [
     title: "Web pro realitní makléřku",
     client: "Romana Reality",
     category: "Reality",
-    type: "Prezentační web",
-    services: ["Webové stránky", "UX / UI design"],
+    type: "Web s automatizací",
+    services: ["Webové stránky", "UX / UI design", "Integrace s realitním systémem", "Automatizace"],
     description:
-      "Vlastní web pro realitní makléřku — prezentace, aktuální nabídka nemovitostí a přehledná cesta ke kontaktu.",
+      "Osobní web realitní makléřky Romany Trefné. Nabídka nemovitostí se sama synchronizuje z realitního systému Urbium, odhad ceny jde po pěti krocích a ke kontaktu vede víc cest.",
+    facts: [
+      { label: "Klient", value: "Romana Trefná, Romana Reality, realitní makléřka s 21 lety praxe" },
+      { label: "Rozsah", value: "Web, automatizace nabídky a integrace s realitním systémem" },
+      { label: "Synchronizace", value: "Nabídka z Urbia (eurobydleni.cz) 3× denně" },
+    ],
     challenge:
-      "Klientka potřebovala vlastní profesionální web místo spoléhání se na realitní portály — místo, které bude reprezentovat její osobní značku a bude prvním kontaktním bodem pro nové klienty.",
+      "Romana Trefná je samostatná makléřka, která vede celý prodej osobně, od ocenění přes právní servis až po předání klíčů. Potřebovala web, který tuhle zkušenost ukáže hned na první pohled a přivádí poptávky bez toho, aby se musela starat o techniku. Hlavní podmínka: aktuální nabídka nemovitostí na webu, aniž by ji po každé změně na realitním portálu přepisovala ručně.",
     solution:
-      "Navrhl a vytvořil jsem web postavený kolem důvěry a přehlednosti: jasná prezentace makléřky s reálnými referencemi, srozumitelný přehled aktuálně nabízených nemovitostí, přehledný osmikrokový popis průběhu prodeje a jednoduchá cesta ke kontaktu — od telefonu a e-mailu až po online odhad ceny nemovitosti. Nabídku nemovitostí jsem napojil na realitní systém Urbium — klientka novou nemovitost přidá jen tam a na webu se nabídka sama aktualizuje, bez ručního přepisování na dvou místech.",
+      "Postavil jsem web, který návštěvníka vede od problému k řešení, a napojil jsem ho na realitní systém Urbium, který makléřka už používá. Cokoli v Urbiu přidá, upraví nebo označí jako prodané, se samo promítne na web.",
+    layersTitle: "Řešení ve čtyřech částech",
+    layers: [
+      {
+        title: "Stránka, která vede od problému k řešení",
+        text: "Úvod nabízí karty „Chci prodat, znát hodnotu, pronajmout, koupit, poradit“, takže se návštěvník zařadí během pár vteřin. Následuje sekce „Proč Romana“ se čtyřmi pilíři důvěry, představení makléřky, přehledný popis průběhu prodeje, reference klientů a odpovědi na časté otázky.",
+      },
+      {
+        title: "Odhad nemovitosti na pět kroků",
+        text: "Interaktivní formulář vede od typu nemovitosti (byt, dům, pozemek, komerční prostor) přes parametry a lokalitu ke kontaktu a ukazuje postup. Místo jednoho dlouhého formuláře dávkuje otázky do kroků, které se snáz dokončí.",
+      },
+      {
+        title: "Nabídka nemovitostí z Urbia",
+        text: "Synchronizace běží na pozadí třikrát denně. Sama vytváří stránku pro každou nemovitost s popisem, cenou, mapou a galerií, aktualizuje fotky i popisky a stará se o mapu webu pro vyhledávače. Jakmile je nemovitost prodaná nebo pronajatá, přesune se do veřejné sekce realizovaných obchodů a nezmizí beze stopy.",
+      },
+      {
+        title: "Kontakt a právní výbava",
+        text: "Telefon, e-mail a plovoucí tlačítko WhatsApp na každé stránce včetně detailů nemovitostí, aby šlo napsat rovnou z mobilu. Web má zásady ochrany osobních údajů i samostatnou stránku oznamovacího systému podle zákona o ochraně oznamovatelů, na kterou podnikatelé s IČO často zapomínají.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Nabídku nikdo nepřepisuje",
+        text: "Zdrojem pravdy zůstává Urbium, které makléřka už používá. Web ho jen zrcadlí, takže data nejsou na dvou místech a nemůžou se rozejít.",
+      },
+      {
+        title: "Prodané nemovitosti zůstávají vidět",
+        text: "Místo aby po prodeji nabídka tiše zmizela, přesouvá se do sekce realizovaných obchodů. Pro další klienty je to důkaz, že makléřka skutečně prodává.",
+      },
+      {
+        title: "Víc cest ke kontaktu",
+        text: "Odhad na pět kroků, telefon, e-mail i WhatsApp. Návštěvník si vybere tu cestu, která mu vyhovuje, a nemusí vyplňovat formulář.",
+      },
+      {
+        title: "Právní stránky jsou součástí webu",
+        text: "Zásady ochrany osobních údajů a oznamovací systém mají samostatné stránky, aby web odpovídal tomu, co se od podnikatele s IČO očekává.",
+      },
+    ],
+    result:
+      "Nové nemovitosti, změny cen i fotek se na webu objevují samy, bez exportů a ručního kopírování. Každá nemovitost má stejně kvalitní stránku s galerií, mapou a popisem, bez ohledu na to, kolik jich makléřka zrovna nabízí.",
+    testimonialSlug: "petr-kusebauch",
     image: "/projects/realitni-makelka/hero.webp",
     gallery: [
       { src: "/projects/realitni-makelka/sluzby.webp", alt: "Přehled služeb — co klient právě řeší", device: "desktop" },

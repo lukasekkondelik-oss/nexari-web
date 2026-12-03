@@ -11,7 +11,7 @@ export function Testimonials() {
       <div className="container">
         <SectionHeader title="Co říkají klienti" />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className={testimonials.length === 1 ? "mt-14 max-w-3xl" : "mt-14 grid gap-6 md:grid-cols-2"}>
           {testimonials.map((testimonial, i) => (
             <Reveal key={testimonial.slug} delay={i * 0.1}>
               <figure className="h-full rounded-lg border border-line bg-bg-surface p-8 lg:p-10">
