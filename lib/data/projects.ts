@@ -147,7 +147,7 @@ export const projects: Project[] = [
     layers: [
       {
         title: "Stránka, která vede od problému k řešení",
-        text: "Úvod nabízí karty „Chci prodat, znát hodnotu, pronajmout, koupit, poradit“, takže se návštěvník zařadí během pár vteřin. Následuje sekce „Proč Romana“ se čtyřmi pilíři důvěry, představení makléřky, přehledný popis průběhu prodeje, reference klientů a odpovědi na časté otázky.",
+        text: "Úvod nabízí karty „Chci prodat, znát hodnotu, pronajmout, koupit, poradit“, takže se návštěvník zařadí během pár vteřin. Následuje sekce „Proč Romana“ se čtyřmi pilíři důvěry, představení makléřky, přehledný popis průběhu prodeje, sekci s referencemi a odpovědi na časté otázky.",
       },
       {
         title: "Odhad nemovitosti na pět kroků",
@@ -182,7 +182,6 @@ export const projects: Project[] = [
     ],
     result:
       "Nové nemovitosti, změny cen i fotek se na webu objevují samy, bez exportů a ručního kopírování. Každá nemovitost má stejně kvalitní stránku s galerií, mapou a popisem, bez ohledu na to, kolik jich makléřka zrovna nabízí.",
-    testimonialSlug: "petr-kusebauch",
     image: "/projects/realitni-makelka/hero.webp",
     gallery: [
       { src: "/projects/realitni-makelka/sluzby.webp", alt: "Přehled služeb — co klient právě řeší", device: "desktop" },
