@@ -50,10 +50,10 @@ export const projects: Project[] = [
       "Postavil jsem responzivní web věrný vizuální identitě klienta — barvy, písmo, logo i styl tlačítek převzaté z hlavního webu — se samostatnými stránkami pro odhad bytu, domu a pozemku, dědické řízení, znalecký posudek a lokální podstránky pro jednotlivé regiony. Formulář se na stránkách služeb sám předvolí podle typu odhadu, po odeslání pošle makléřům e-mail s tlačítkem k zavolání (odesílání přes Resend z vlastní ověřené domény) a web obsahuje kompletní GDPR a cookie řešení včetně možnosti schovat ho před vyhledávači, dokud nebyl spuštěný.",
     image: "/projects/alfa-estate/hero.webp",
     gallery: [
-      { src: "/projects/alfa-estate/formular.webp", alt: "Formulář pro odhad ceny nemovitosti", device: "desktop" },
       { src: "/projects/alfa-estate/cisla-a-proces.webp", alt: "Čísla kanceláře a průběh odhadu ve třech krocích", device: "desktop" },
-      { src: "/projects/alfa-estate/sluzby.webp", alt: "Přehled odhadů a posudků nemovitostí podle typu a lokality", device: "desktop" },
-      { src: "/projects/alfa-estate/o-nas.webp", alt: "Sekce O nás s fotografií makléřů", device: "desktop" },
+      { src: "/projects/alfa-estate/sluzby.webp", alt: "Tržní odhad zdarma a placené služby: odhad pro dědické řízení a znalecký posudek", device: "desktop" },
+      { src: "/projects/alfa-estate/z-ceho-cena-vychazi.webp", alt: "Z čeho se cena nemovitosti skládá a lokality, kde se odhad dělá", device: "desktop" },
+      { src: "/projects/alfa-estate/lokality.webp", alt: "Lokality: Karlovarský kraj, Chomutov, Praha a Středočeský kraj", device: "desktop" },
     ],
     url: "https://www.odhadnemovitostialfa.cz/",
     featured: true,
@@ -91,11 +91,11 @@ export const projects: Project[] = [
     type: "Webová aplikace",
     services: ["Webové aplikace", "UX / UI design"],
     description:
-      "Vlastní CRM pro marketingové a webové agentury i SMMA: pipeline dealů, kontakty, firmy, aktivity a poznámky na jednom místě.",
+      "CRM pro marketingové a webové agentury i SMMA: pipeline dealů, kontakty, firmy, aktivity a poznámky na jednom místě. Zatím v early access, časem z něj bude produkt pro agentury.",
     challenge:
       "Chtěl jsem CRM šité na práci agentury: přehled všech obchodů a jasný další krok u každého z nich.",
     solution:
-      "Postavil jsem CRM pro vlastní prodej: přehledná pipeline s dealy, evidence osob a firem, plánování aktivit a poznámek. Každý otevřený deal má naplánovaný další krok, takže se obchod neztratí. Nástroj jsem vytvořil pro vlastní potřebu a používám ho v praxi.",
+      "Postavil jsem CRM na míru vlastní agentuře: přehledná pipeline s dealy, evidence osob a firem, plánování aktivit a poznámek. Každý otevřený deal má naplánovaný další krok, takže se obchod neztratí. Dnes ho používám sám a v early access ho zpřístupňuji vybraným lidem. Cílem je produkt pro agentury.",
     image: "",
     featured: true,
   },
