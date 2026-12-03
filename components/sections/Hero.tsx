@@ -5,7 +5,11 @@ import { StaggerText } from "@/components/ui/StaggerText";
 import { getFeaturedProjects } from "@/lib/data/projects";
 
 export function Hero() {
-  const [primary, secondary] = getFeaturedProjects().filter((p) => p.image);
+  // Do hero patří dva nejsilnější projekty: web s dvoukrokovým formulářem a aplikace.
+  const withImage = getFeaturedProjects().filter((p) => p.image);
+  const pick = (slug: string) => withImage.find((p) => p.slug === slug);
+  const primary = pick("alfa-estate-odhad-nemovitosti") ?? withImage[0];
+  const secondary = pick("nexdeals-crm") ?? withImage.find((p) => p !== primary);
 
   return (
     <section className="relative overflow-hidden pb-20 pt-36 lg:pb-28 lg:pt-44">
