@@ -34,6 +34,14 @@ export interface Project {
   decisions?: { title: string; text: string }[];
   /** Case study — honest list of what comes next. */
   next?: string[];
+  /** SEO title (without the site suffix). Falls back to `title`. */
+  metaTitle?: string;
+  /** SEO description. Falls back to `description`. */
+  metaDescription?: string;
+  /** Social preview image (path under /public). */
+  ogImage?: string;
+  /** Replaces the default closing call to action on the case study page. */
+  cta?: { title: string; text: string; label: string; href: string };
 }
 
 /**
@@ -143,17 +151,37 @@ export const projects: Project[] = [
   {
     slug: "nexdeals-crm",
     title: "CRM pro agentury",
-    client: "Nexdeals (vlastní produkt)",
+    client: "nexdeals (vlastní produkt)",
     category: "Software",
     type: "Webová aplikace",
-    services: ["Webové aplikace", "UX / UI design"],
+    year: 2026,
+    services: ["Webové aplikace", "UX / UI design", "Integrace s Googlem, Claudem a n8n"],
     description:
-      "CRM pro marketingové a webové agentury i SMMA: pipeline dealů, kontakty, firmy, aktivity a poznámky na jednom místě. Zatím v early access, časem z něj bude produkt pro agentury.",
-    challenge:
-      "Chtěl jsem CRM šité na práci agentury: přehled všech obchodů a jasný další krok u každého z nich.",
-    solution:
-      "Postavil jsem CRM na míru vlastní agentuře: přehledná pipeline s dealy, evidence osob a firem, plánování aktivit a poznámek. Každý otevřený deal má naplánovaný další krok, takže se obchod neztratí. Dnes ho používám sám a v early access ho zpřístupňuji vybraným lidem. Cílem je produkt pro agentury.",
-    image: "",
+      "CRM, které vede obchod agentury od prvního hovoru po dodání a předplatné. Postavené za 14 dní s AI agentem, dnes v uzavřeném early accessu. Časem z něj bude produkt pro agentury.",
+    facts: [
+      { label: "Vznik", value: "19. 11. až 2. 12. 2026, 14 dní a 31 commitů (stav k 2. 12. 2026)" },
+      { label: "Stav", value: "Uzavřený early access, přístup na pozvánku" },
+      { label: "Technologie", value: "Next.js, TypeScript, Supabase (PostgreSQL), Vercel" },
+    ],
+    next: [
+      "První zkušenosti z early accessu a měření, jak se v CRM mění práce s leady",
+      "Odesílání e-mailů přímo z CRM (zatím se zachytává jen pošta odeslaná z Gmailu)",
+      "Správa pozvánek a povolených e-mailů pro nové účty přímo v aplikaci (zatím se přidávají v databázi)",
+      "Dvoufázové ověření přihlášení",
+      "Plné právní znění podmínek a zásad ochrany osobních údajů a smlouva o zpracování údajů",
+      "Ověření aplikace Googlem, které je nutné před veřejným spuštěním propojení s Gmailem",
+    ],
+    image: "/projects/nexdeals/01-dashboard-dark.webp",
+    metaTitle: "nexdeals zevnitř: případová studie CRM pro agentury",
+    metaDescription:
+      "CRM pro agentury, které vede obchod od prvního hovoru po dodání a předplatné. Postaveno za 14 dní s AI agentem. Ukázka aplikace zevnitř.",
+    ogImage: "/projects/nexdeals/01-dashboard-dark.webp",
+    cta: {
+      title: "Chcete vidět nexdeals naživo?",
+      text: "Přístup je zatím na pozvánku. Napište a domluvíme ukázku.",
+      label: "Požádat o přístup",
+      href: "mailto:lukaskondelik@nexari.cz?subject=P%C5%99%C3%ADstup%20do%20nexdeals",
+    },
     featured: true,
   },
 ];

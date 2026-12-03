@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { BrowserMockup } from "@/components/project/BrowserMockup";
+import { NexdealsStudy } from "@/components/project/NexdealsStudy";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
 import { testimonials } from "@/lib/data/testimonials";
 
@@ -23,11 +24,18 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
+  const title = project.metaTitle ?? project.title;
+  const description = project.metaDescription ?? project.description;
+
   return {
-    title: project.title,
-    description: project.description,
+    title,
+    description,
     alternates: { canonical: `/projekty/${project.slug}` },
-    openGraph: { title: project.title, description: project.description },
+    openGraph: {
+      title,
+      description,
+      ...(project.ogImage ? { images: [{ url: project.ogImage, width: 1600, height: 996 }] } : {}),
+    },
   };
 }
 
@@ -35,6 +43,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
+
+  // Case studies with a bespoke layout (framed app screenshots) render their own body.
+  const Study = project.slug === "nexdeals-crm" ? NexdealsStudy : undefined;
 
   const testimonial = testimonials.find((t) => t.slug === project.testimonialSlug);
 
@@ -87,101 +98,108 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </dl>
         )}
 
-        <Reveal delay={0.2} className="mt-14">
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`Ukázka webu — ${project.title}`}
-              width={1600}
-              height={1000}
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              priority
-              className="w-full rounded-lg border border-line object-cover"
-            />
-          ) : (
-            <BrowserMockup className="mx-auto max-w-3xl" />
-          )}
-        </Reveal>
-
-        <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {project.challenge && (
-            <Reveal>
-              <h2 className="text-xl font-bold text-fg-primary">Zadání</h2>
-              <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.challenge}</p>
+        {Study ? (
+          <Study project={project} />
+        ) : (
+          <>
+            <Reveal delay={0.2} className="mt-14">
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`Ukázka webu — ${project.title}`}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 1280px) 1200px, 100vw"
+                  priority
+                  className="w-full rounded-lg border border-line object-cover"
+                />
+              ) : (
+                <BrowserMockup className="mx-auto max-w-3xl" />
+              )}
             </Reveal>
-          )}
-          {project.solution && (
-            <Reveal delay={0.1}>
-              <h2 className="text-xl font-bold text-fg-primary">Řešení</h2>
-              <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.solution}</p>
-            </Reveal>
-          )}
-        </div>
 
-        {project.result && (
-          <Reveal className="mt-16 border-t border-line-subtle pt-16">
-            <h2 className="text-xl font-bold text-fg-primary">Výsledek</h2>
-            <p className="mt-4 max-w-2xl text-xl font-medium leading-relaxed text-fg-primary">{project.result}</p>
-          </Reveal>
-        )}
-
-        {project.layers && project.layers.length > 0 && (
-          <section className="mt-16 border-t border-line-subtle pt-16">
-            <h2 className="text-display-sm font-bold text-fg-primary">Řešení ve čtyřech vrstvách</h2>
-            <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-              {project.layers.map((layer, i) => (
-                <li key={layer.title}>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dodger/60 text-sm font-bold text-dodger-light">
-                      {i + 1}
-                    </span>
-                    <h3 className="text-lg font-bold text-fg-primary">{layer.title}</h3>
-                  </div>
-                  <p className="mt-3 text-base leading-relaxed text-fg-secondary">{layer.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        {project.decisions && project.decisions.length > 0 && (
-          <section className="mt-16 border-t border-line-subtle pt-16">
-            <h2 className="text-display-sm font-bold text-fg-primary">Klíčová rozhodnutí</h2>
-            <dl className="mt-10 divide-y divide-line-subtle border-y border-line-subtle">
-              {project.decisions.map((decision) => (
-                <div key={decision.title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
-                  <dt className="text-lg font-bold text-fg-primary">{decision.title}</dt>
-                  <dd className="text-base leading-relaxed text-fg-secondary">{decision.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-
-        {project.gallery && project.gallery.length > 0 && (
-          <div className="mt-16 border-t border-line-subtle pt-16">
-            <Reveal>
-              <h2 className="text-display-sm font-bold text-fg-primary">Galerie</h2>
-            </Reveal>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {project.gallery.map((image, i) => (
-                <Reveal key={image.src} delay={i * 0.06} className={image.device === "desktop" ? "sm:col-span-2" : undefined}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={image.device === "desktop" ? 1600 : 600}
-                    height={image.device === "desktop" ? 1000 : 1200}
-                    sizes={
-                      image.device === "desktop"
-                        ? "(min-width: 1280px) 1200px, 100vw"
-                        : "(min-width: 640px) 50vw, 100vw"
-                    }
-                    className="w-full rounded-lg border border-line object-cover"
-                  />
+            <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
+              {project.challenge && (
+                <Reveal>
+                  <h2 className="text-xl font-bold text-fg-primary">Zadání</h2>
+                  <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.challenge}</p>
                 </Reveal>
-              ))}
+              )}
+              {project.solution && (
+                <Reveal delay={0.1}>
+                  <h2 className="text-xl font-bold text-fg-primary">Řešení</h2>
+                  <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.solution}</p>
+                </Reveal>
+              )}
             </div>
-          </div>
+
+            {project.result && (
+              <Reveal className="mt-16 border-t border-line-subtle pt-16">
+                <h2 className="text-xl font-bold text-fg-primary">Výsledek</h2>
+                <p className="mt-4 max-w-2xl text-xl font-medium leading-relaxed text-fg-primary">{project.result}</p>
+              </Reveal>
+            )}
+
+            {project.layers && project.layers.length > 0 && (
+              <section className="mt-16 border-t border-line-subtle pt-16">
+                <h2 className="text-display-sm font-bold text-fg-primary">Řešení ve čtyřech vrstvách</h2>
+                <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+                  {project.layers.map((layer, i) => (
+                    <li key={layer.title}>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dodger/60 text-sm font-bold text-dodger-light">
+                          {i + 1}
+                        </span>
+                        <h3 className="text-lg font-bold text-fg-primary">{layer.title}</h3>
+                      </div>
+                      <p className="mt-3 text-base leading-relaxed text-fg-secondary">{layer.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {project.decisions && project.decisions.length > 0 && (
+              <section className="mt-16 border-t border-line-subtle pt-16">
+                <h2 className="text-display-sm font-bold text-fg-primary">Klíčová rozhodnutí</h2>
+                <dl className="mt-10 divide-y divide-line-subtle border-y border-line-subtle">
+                  {project.decisions.map((decision) => (
+                    <div key={decision.title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
+                      <dt className="text-lg font-bold text-fg-primary">{decision.title}</dt>
+                      <dd className="text-base leading-relaxed text-fg-secondary">{decision.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="mt-16 border-t border-line-subtle pt-16">
+                <Reveal>
+                  <h2 className="text-display-sm font-bold text-fg-primary">Galerie</h2>
+                </Reveal>
+                <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                  {project.gallery.map((image, i) => (
+                    <Reveal key={image.src} delay={i * 0.06} className={image.device === "desktop" ? "sm:col-span-2" : undefined}>
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.device === "desktop" ? 1600 : 600}
+                        height={image.device === "desktop" ? 1000 : 1200}
+                        sizes={
+                          image.device === "desktop"
+                            ? "(min-width: 1280px) 1200px, 100vw"
+                            : "(min-width: 640px) 50vw, 100vw"
+                        }
+                        className="w-full rounded-lg border border-line object-cover"
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            )}
+
+          </>
         )}
 
         {project.next && project.next.length > 0 && (
@@ -210,11 +228,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         <Reveal className="mt-20 flex flex-col items-start gap-6 rounded-lg border border-line bg-bg-surface p-10 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-fg-primary">Máte podobný projekt?</h2>
-            <p className="mt-2 text-fg-secondary">Pojďme ho probrat.</p>
+            <h2 className="text-2xl font-bold text-fg-primary">{project.cta?.title ?? "Máte podobný projekt?"}</h2>
+            <p className="mt-2 text-fg-secondary">{project.cta?.text ?? "Pojďme ho probrat."}</p>
           </div>
-          <Button href="/#kontakt" size="lg">
-            Probrat projekt
+          <Button href={project.cta?.href ?? "/#kontakt"} size="lg">
+            {project.cta?.label ?? "Probrat projekt"}
           </Button>
         </Reveal>
       </div>
