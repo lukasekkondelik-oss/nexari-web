@@ -18,8 +18,13 @@
 
   body {
     @apply bg-bg-base text-fg-primary antialiased;
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
   }
 
   ::selection {
@@ -68,25 +73,13 @@
     color: transparent;
   }
 
-  .noise-overlay {
-    position: relative;
-  }
-
-  .noise-overlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
   .bg-grid {
     background-image:
       linear-gradient(rgba(244, 248, 250, 0.045) 1px, transparent 1px),
       linear-gradient(90deg, rgba(244, 248, 250, 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
   }
 
   .underline-signature {

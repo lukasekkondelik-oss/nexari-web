@@ -83,6 +83,22 @@ export const projects: Project[] = [
     url: "https://www.romanareality.cz/",
     featured: true,
   },
+  {
+    slug: "nexdeals-crm",
+    title: "CRM pro agentury",
+    client: "Nexdeals (vlastní produkt)",
+    category: "Software",
+    type: "Webová aplikace",
+    services: ["Webové aplikace", "UX / UI design"],
+    description:
+      "Vlastní CRM pro marketingové a webové agentury i SMMA: pipeline dealů, kontakty, firmy, aktivity a poznámky na jednom místě.",
+    challenge:
+      "Chtěl jsem CRM šité na práci agentury: přehled všech obchodů a jasný další krok u každého z nich.",
+    solution:
+      "Postavil jsem CRM pro vlastní prodej: přehledná pipeline s dealy, evidence osob a firem, plánování aktivit a poznámek. Každý otevřený deal má naplánovaný další krok, takže se obchod neztratí. Nástroj jsem vytvořil pro vlastní potřebu a používám ho v praxi.",
+    image: "",
+    featured: true,
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

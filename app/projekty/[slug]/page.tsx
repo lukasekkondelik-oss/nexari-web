@@ -95,13 +95,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {project.challenge && (
             <Reveal>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-aqua-dark">Zadání</h2>
+              <h2 className="text-xl font-bold text-fg-primary">Zadání</h2>
               <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.challenge}</p>
             </Reveal>
           )}
           {project.solution && (
             <Reveal delay={0.1}>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-aqua-dark">Řešení</h2>
+              <h2 className="text-xl font-bold text-fg-primary">Řešení</h2>
               <p className="mt-4 text-lg leading-relaxed text-fg-secondary">{project.solution}</p>
             </Reveal>
           )}
@@ -109,7 +109,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         {project.result && (
           <Reveal className="mt-16 border-t border-line-subtle pt-16">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-aqua-dark">Výsledek</h2>
+            <h2 className="text-xl font-bold text-fg-primary">Výsledek</h2>
             <p className="mt-4 max-w-2xl text-xl font-medium leading-relaxed text-fg-primary">{project.result}</p>
           </Reveal>
         )}
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {project.gallery && project.gallery.length > 0 && (
           <div className="mt-16 border-t border-line-subtle pt-16">
             <Reveal>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-aqua-dark">Galerie</h2>
+              <h2 className="text-xl font-bold text-fg-primary">Galerie</h2>
             </Reveal>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {project.gallery.map((image, i) => (

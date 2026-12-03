@@ -41,7 +41,7 @@ const config: Config = {
         fg: {
           primary: "#F4F8FA",
           secondary: "#AEC1C9",
-          muted: "#75868F",
+          muted: "#93A5AE",
           disabled: "#4B5960",
         },
         line: {
@@ -51,12 +51,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-montserrat)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "-apple-system", "sans-serif"],
       },
       fontSize: {
-        "display-lg": ["clamp(3rem, 6vw, 6.5rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
-        "display-md": ["clamp(2.25rem, 4.5vw, 4.5rem)", { lineHeight: "1.02", letterSpacing: "-0.02em" }],
-        "display-sm": ["clamp(1.75rem, 3vw, 2.75rem)", { lineHeight: "1.08", letterSpacing: "-0.015em" }],
+        "display-lg": ["clamp(2.5rem, 4.7vw, 4.75rem)", { lineHeight: "0.98", letterSpacing: "-0.03em" }],
+        "display-md": ["clamp(2.25rem, 4.5vw, 4.25rem)", { lineHeight: "1.02", letterSpacing: "-0.025em" }],
+        "display-sm": ["clamp(1.75rem, 3vw, 2.75rem)", { lineHeight: "1.08", letterSpacing: "-0.02em" }],
       },
       borderRadius: {
         sm: "6px",

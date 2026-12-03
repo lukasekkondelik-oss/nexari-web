@@ -36,17 +36,17 @@ export const legal = {
 };
 
 export const nav = [
-  { label: "Služby", href: "/#sluzby" },
-  { label: "Proces", href: "/#proces" },
-  { label: "O mně", href: "/#o-mne" },
   { label: "Projekty", href: "/#projekty" },
+  { label: "Služby", href: "/#sluzby" },
+  { label: "O mně", href: "/#o-mne" },
+  { label: "Proces", href: "/#proces" },
   { label: "Kontakt", href: "/#kontakt" },
 ];
 
 export const footerNav = [
-  { label: "Služby", href: "/#sluzby" },
-  { label: "Proces", href: "/#proces" },
-  { label: "O mně", href: "/#o-mne" },
   { label: "Projekty", href: "/projekty" },
+  { label: "Služby", href: "/#sluzby" },
+  { label: "O mně", href: "/#o-mne" },
+  { label: "Proces", href: "/#proces" },
   { label: "Kontakt", href: "/#kontakt" },
 ];

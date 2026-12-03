@@ -16,7 +16,6 @@ export default function CookiesPage() {
     <div className="pb-24 pt-40 lg:pb-32 lg:pt-48">
       <div className="container">
         <SectionHeader
-          eyebrow="Právní informace"
           title="Cookies"
           description="Přehled toho, jak web Nexari pracuje s cookies a podobnými technologiemi."
         />

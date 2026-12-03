@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Montserrat } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { legal, site } from "@/lib/data/site";
 import "./globals.css";
 
+// Nadpisy: výrazný grotesk s osobností. Text a UI: klidný, čitelný sans.
+const display = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+// Používá se už jen pro značku „X" na stránce 404.
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["800"],
   variable: "--font-montserrat",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -80,8 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="cs" className={montserrat.variable}>
-      <body className="bg-grid bg-bg-base">
+    <html lang="cs" className={`${display.variable} ${sans.variable} ${montserrat.variable}`}>
+      <body className="bg-bg-base font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

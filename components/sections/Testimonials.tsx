@@ -7,9 +7,9 @@ export function Testimonials() {
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="scroll-mt-24 border-t border-line-subtle py-24 lg:py-32">
+    <section className="scroll-mt-24 border-t border-line-subtle py-20 lg:py-28">
       <div className="container">
-        <SectionHeader eyebrow="Reference" title="Co říkají klienti" />
+        <SectionHeader title="Co říkají klienti" />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {testimonials.map((testimonial, i) => (

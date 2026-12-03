@@ -27,7 +27,7 @@ export function StaggerText({ lines, className, delay = 0 }: StaggerTextProps) {
     return (
       <span className={className}>
         {lines.map((text) => (
-          <span key={text} className="block">
+          <span key={text} className="block whitespace-nowrap">
             {text}
           </span>
         ))}
@@ -44,8 +44,8 @@ export function StaggerText({ lines, className, delay = 0 }: StaggerTextProps) {
       custom={delay}
     >
       {lines.map((text) => (
-        <span key={text} className="block overflow-hidden">
-          <m.span variants={line} className="block">
+        <span key={text} className="block overflow-hidden whitespace-nowrap pb-[0.12em] -mb-[0.12em]">
+          <m.span variants={line} className="block whitespace-nowrap">
             {text}
           </m.span>
         </span>

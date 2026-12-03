@@ -25,7 +25,6 @@ export default function PrivacyPolicyPage() {
     <div className="pb-24 pt-40 lg:pb-32 lg:pt-48">
       <div className="container">
         <SectionHeader
-          eyebrow="Právní informace"
           title="Ochrana osobních údajů"
           description="Jak a proč zpracovávám osobní údaje návštěvníků a klientů webu Nexari."
         />

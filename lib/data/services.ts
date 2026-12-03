@@ -29,6 +29,7 @@ export const services: Service[] = [
       "Interní firemní systémy",
       "MVP pro nový produkt nebo nápad",
       "Rezervační systémy a dashboardy",
+      "CRM a nástroje pro obchod a agentury",
       "Napojení na Make a automatizace firemních procesů",
     ],
   },

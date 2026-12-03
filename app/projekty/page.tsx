@@ -15,7 +15,6 @@ export default function ProjectsPage() {
     <div className="pb-24 pt-40 lg:pb-32 lg:pt-48">
       <div className="container">
         <SectionHeader
-          eyebrow="Portfolio"
           title="Všechny projekty"
           description="Portfolio roste s každým dalším projektem. Tady je vše, na čem jsem pracoval."
         />

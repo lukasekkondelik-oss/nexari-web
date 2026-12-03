@@ -1,6 +1,4 @@
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { getFeaturedProjects } from "@/lib/data/projects";
 
@@ -8,26 +6,23 @@ export function SelectedWork() {
   const featured = getFeaturedProjects();
 
   return (
-    <section id="projekty" className="scroll-mt-24 border-t border-line-subtle py-24 lg:py-32">
+    <section id="projekty" className="scroll-mt-24 py-20 lg:py-28">
       <div className="container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow="Portfolio"
-            title="Vybrané projekty"
-            description="Každý projekt řeším jako svůj vlastní produkt — od struktury přes design až po poslední detail."
-          />
-          <Reveal delay={0.2}>
-            <Button href="/projekty" variant="secondary" size="md">
-              Všechny projekty
-            </Button>
-          </Reveal>
+          <div className="max-w-2xl">
+            <h2 className="text-display-sm font-bold text-fg-primary">Na čem jsem pracoval</h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-secondary md:text-lg">
+              Od prezentačních webů po aplikaci s vlastní logikou. Každý projekt řeším od struktury až po poslední detail.
+            </p>
+          </div>
+          <Button href="/projekty" variant="secondary" size="md">
+            Všechny projekty
+          </Button>
         </div>
 
-        <div className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((project, i) => (
-            <Reveal key={project.slug} delay={i * 0.1}>
-              <ProjectCard project={project} priority={i === 0} />
-            </Reveal>
+            <ProjectCard key={project.slug} project={project} priority={i === 0} />
           ))}
         </div>
       </div>

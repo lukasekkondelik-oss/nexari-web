@@ -8,7 +8,7 @@ import { site } from "@/lib/data/site";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-md border border-line bg-bg-elevated px-4 py-3 text-sm text-fg-primary placeholder:text-fg-muted transition-colors focus-visible:border-dodger focus-visible:outline-none";
+  "w-full rounded-md border border-line bg-bg-elevated px-4 py-3 text-base text-fg-primary placeholder:text-fg-muted transition-colors focus-visible:border-dodger focus-visible:outline-none";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");

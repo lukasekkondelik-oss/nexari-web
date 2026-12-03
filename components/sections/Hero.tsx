@@ -1,80 +1,85 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { StaggerText } from "@/components/ui/StaggerText";
-import { Reveal } from "@/components/ui/Reveal";
 import { getFeaturedProjects } from "@/lib/data/projects";
 
 export function Hero() {
-  const [featuredProject] = getFeaturedProjects();
+  const [primary, secondary] = getFeaturedProjects().filter((p) => p.image);
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-40 lg:pb-32 lg:pt-48">
+    <section className="relative overflow-hidden pb-20 pt-36 lg:pb-28 lg:pt-44">
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-radial-glow" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -right-1/4 top-1/4 h-[320px] w-[320px] rounded-full bg-aqua/10 blur-[90px]"
-        aria-hidden="true"
-      />
 
-      <div className="container relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-8">
+      <div className="container relative grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10">
         <div>
-          <Reveal>
-            <span className="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-aqua-dark">
-              <span aria-hidden="true" className="h-px w-6 bg-signature-ray" />
-              Weby &amp; webové aplikace
-            </span>
-          </Reveal>
-
           <h1 className="text-display-lg font-extrabold text-fg-primary">
             <StaggerText lines={["Weby a aplikace,", "které mají důvod", "existovat."]} />
           </h1>
 
-          <Reveal delay={0.5} className="mt-10 flex flex-wrap items-center gap-4">
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-fg-secondary">
+            Navrhuji a vyvíjím webové stránky a webové aplikace pro podnikatele a firmy, kteří chtějí kvalitní
+            digitální produkt, ne další šablonu.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="/#kontakt" size="lg">
               Probrat projekt
             </Button>
-            <Button href="/#projekty" variant="secondary" size="lg" showArrow={false}>
+            <Button href="/#projekty" variant="secondary" size="lg">
               Moje práce
             </Button>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.4} className="lg:pb-2">
-          <div className="border-l border-line pl-5">
-            <p className="text-lg leading-relaxed text-fg-secondary">
-              Navrhuji a vyvíjím moderní webové stránky a webové aplikace pro podnikatele a firmy, kteří chtějí
-              kvalitní digitální produkt — ne další šablonu.
-            </p>
           </div>
 
-          {featuredProject && (
-            <Link href={`/projekty/${featuredProject.slug}`} className="group mt-8 block pl-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">
-                Poslední realizace
-              </span>
-              <div className="mt-3 overflow-hidden rounded-lg border border-line transition-colors duration-300 ease-signature group-hover:border-dodger/50">
+          <div className="mt-12 flex items-center gap-4">
+            <Image
+              src="/people/lukas.webp"
+              alt=""
+              width={96}
+              height={96}
+              className="h-12 w-12 shrink-0 rounded-full border border-line object-cover object-top"
+            />
+            <p className="max-w-xs text-sm leading-snug text-fg-secondary">
+              <span className="font-semibold text-fg-primary">Lukáš Kondelík, Praha.</span> Každý projekt dělám
+              osobně, od prvního rozhovoru po nasazení.
+            </p>
+          </div>
+        </div>
+
+        {primary && (
+          <div className="relative mx-auto w-full max-w-xl pb-16 lg:max-w-none lg:pb-20">
+            <Link
+              href={`/projekty/${primary.slug}`}
+              className="group block overflow-hidden rounded-lg border border-line shadow-elevated transition-colors duration-300 ease-signature hover:border-dodger/60 lg:ml-auto lg:w-[88%]"
+            >
+              <Image
+                src={primary.image}
+                alt={`Náhled projektu ${primary.title}`}
+                width={1200}
+                height={750}
+                priority
+                sizes="(min-width: 1024px) 520px, 90vw"
+                className="aspect-[16/10] w-full object-cover object-top"
+              />
+            </Link>
+            {secondary && (
+              <Link
+                href={`/projekty/${secondary.slug}`}
+                className="group absolute bottom-0 left-0 block w-[62%] overflow-hidden rounded-lg border border-line-strong shadow-elevated transition-colors duration-300 ease-signature hover:border-dodger/60"
+              >
                 <Image
-                  src={featuredProject.image}
-                  alt={`Náhled webu — ${featuredProject.title}`}
+                  src={secondary.image}
+                  alt={`Náhled projektu ${secondary.title}`}
                   width={1200}
                   height={750}
-                  sizes="(min-width: 1024px) 420px, 90vw"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-signature group-hover:scale-[1.03]"
+                  sizes="(min-width: 1024px) 340px, 55vw"
+                  className="aspect-[16/10] w-full object-cover object-top"
                 />
-              </div>
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-fg-secondary transition-colors group-hover:text-fg-primary">
-                  {featuredProject.title}
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-fg-muted transition-all duration-300 ease-signature group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-aqua"
-                  aria-hidden="true"
-                />
-              </div>
-            </Link>
-          )}
-        </Reveal>
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

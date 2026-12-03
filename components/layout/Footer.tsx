@@ -18,7 +18,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">Navigace</p>
+              <p className="text-sm font-semibold text-fg-primary">Navigace</p>
               <ul className="mt-4 space-y-3">
                 {footerNav.map((item) => (
                   <li key={item.href}>
@@ -34,7 +34,7 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">Kontakt</p>
+              <p className="text-sm font-semibold text-fg-primary">Kontakt</p>
               <ul className="mt-4 space-y-3">
                 <li>
                   <a
@@ -56,7 +56,7 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted">Sociální sítě</p>
+              <p className="text-sm font-semibold text-fg-primary">Sociální sítě</p>
               <ul className="mt-4 space-y-3">
                 <li>
                   <a

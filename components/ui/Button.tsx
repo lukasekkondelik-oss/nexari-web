@@ -11,7 +11,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-dodger text-prussian-dark shadow-glow hover:bg-dodger-light hover:shadow-[0_0_0_1px_rgba(30,150,252,0.35),0_0_56px_-8px_rgba(30,150,252,0.5)] active:scale-[0.98]",
+    "bg-dodger text-prussian-dark hover:bg-dodger-light active:scale-[0.98]",
   secondary:
     "border border-line text-fg-primary hover:border-line-strong hover:bg-fg-primary/5 active:scale-[0.98]",
   ghost: "text-fg-secondary hover:text-fg-primary",
@@ -47,7 +47,7 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 export function Button({
   variant = "primary",
   size = "md",
-  showArrow = true,
+  showArrow = false,
   className,
   children,
   ...props
