@@ -231,9 +231,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <h2 className="text-2xl font-bold text-fg-primary">{project.cta?.title ?? "Máte podobný projekt?"}</h2>
             <p className="mt-2 text-fg-secondary">{project.cta?.text ?? "Pojďme ho probrat."}</p>
           </div>
-          <Button href={project.cta?.href ?? "/#kontakt"} size="lg">
-            {project.cta?.label ?? "Probrat projekt"}
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href={project.cta?.href ?? "/#kontakt"} size="lg">
+              {project.cta?.label ?? "Probrat projekt"}
+            </Button>
+            {project.cta && project.url && (
+              <Button href={project.url} variant="secondary" size="lg">
+                Navštívit web
+              </Button>
+            )}
+          </div>
         </Reveal>
       </div>
     </article>

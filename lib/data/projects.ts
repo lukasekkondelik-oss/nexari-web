@@ -157,7 +157,7 @@ export const projects: Project[] = [
     year: 2026,
     services: ["Webové aplikace", "UX / UI design", "Integrace s Googlem, Claudem a n8n"],
     description:
-      "CRM, které vede obchod agentury od prvního hovoru po dodání a předplatné. Postavené za 14 dní s AI agentem, dnes v uzavřeném early accessu. Časem z něj bude produkt pro agentury.",
+      "CRM postavené za dva týdny s AI agentem, které ve skutečnosti používá agentura, pro kterou vzniklo. Vede obchod od prvního hovoru po dodání a předplatné. Dnes je v uzavřeném early accessu, časem z něj bude produkt pro agentury.",
     facts: [
       { label: "Vznik", value: "19. 11. až 2. 12. 2026, 14 dní a 31 commitů (stav k 2. 12. 2026)" },
       { label: "Stav", value: "Uzavřený early access, přístup na pozvánku" },
@@ -172,6 +172,7 @@ export const projects: Project[] = [
       "Ověření aplikace Googlem, které je nutné před veřejným spuštěním propojení s Gmailem",
     ],
     image: "/projects/nexdeals/01-dashboard-dark.webp",
+    url: "https://nexdeals.online",
     metaTitle: "nexdeals zevnitř: případová studie CRM pro agentury",
     metaDescription:
       "CRM pro agentury, které vede obchod od prvního hovoru po dodání a předplatné. Postaveno za 14 dní s AI agentem. Ukázka aplikace zevnitř.",
