@@ -76,6 +76,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
         </div>
 
+        {project.facts && project.facts.length > 0 && (
+          <dl className="mt-10 grid gap-6 border-y border-line-subtle py-6 sm:grid-cols-3">
+            {project.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-sm font-semibold text-fg-muted">{fact.label}</dt>
+                <dd className="mt-1 text-base text-fg-primary">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         <Reveal delay={0.2} className="mt-14">
           {project.image ? (
             <Image
@@ -114,10 +125,43 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </Reveal>
         )}
 
+        {project.layers && project.layers.length > 0 && (
+          <section className="mt-16 border-t border-line-subtle pt-16">
+            <h2 className="text-display-sm font-bold text-fg-primary">Řešení ve čtyřech vrstvách</h2>
+            <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+              {project.layers.map((layer, i) => (
+                <li key={layer.title}>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dodger/60 text-sm font-bold text-dodger-light">
+                      {i + 1}
+                    </span>
+                    <h3 className="text-lg font-bold text-fg-primary">{layer.title}</h3>
+                  </div>
+                  <p className="mt-3 text-base leading-relaxed text-fg-secondary">{layer.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {project.decisions && project.decisions.length > 0 && (
+          <section className="mt-16 border-t border-line-subtle pt-16">
+            <h2 className="text-display-sm font-bold text-fg-primary">Klíčová rozhodnutí</h2>
+            <dl className="mt-10 divide-y divide-line-subtle border-y border-line-subtle">
+              {project.decisions.map((decision) => (
+                <div key={decision.title} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-10">
+                  <dt className="text-lg font-bold text-fg-primary">{decision.title}</dt>
+                  <dd className="text-base leading-relaxed text-fg-secondary">{decision.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {project.gallery && project.gallery.length > 0 && (
           <div className="mt-16 border-t border-line-subtle pt-16">
             <Reveal>
-              <h2 className="text-xl font-bold text-fg-primary">Galerie</h2>
+              <h2 className="text-display-sm font-bold text-fg-primary">Galerie</h2>
             </Reveal>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {project.gallery.map((image, i) => (
@@ -138,6 +182,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               ))}
             </div>
           </div>
+        )}
+
+        {project.next && project.next.length > 0 && (
+          <section className="mt-16 border-t border-line-subtle pt-16">
+            <h2 className="text-display-sm font-bold text-fg-primary">Co bude dál</h2>
+            <ul className="mt-8 max-w-2xl divide-y divide-line-subtle border-y border-line-subtle">
+              {project.next.map((item) => (
+                <li key={item} className="py-3.5 text-base text-fg-primary">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {testimonial && (

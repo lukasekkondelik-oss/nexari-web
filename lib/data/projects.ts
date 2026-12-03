@@ -26,6 +26,14 @@ export interface Project {
   url?: string;
   testimonialSlug?: string;
   featured?: boolean;
+  /** Case study — key facts shown under the title (client, period, scope). */
+  facts?: { label: string; value: string }[];
+  /** Case study — how the solution is built, split into layers. */
+  layers?: { title: string; text: string }[];
+  /** Case study — key decisions and why they were made. */
+  decisions?: { title: string; text: string }[];
+  /** Case study — honest list of what comes next. */
+  next?: string[];
 }
 
 /**
@@ -39,15 +47,61 @@ export const projects: Project[] = [
     title: "Web pro odhad ceny nemovitosti",
     client: "ALFA ESTATE V&S Partners",
     category: "Reality",
-    type: "Landing page",
+    type: "Web pro sběr poptávek",
     year: 2026,
-    services: ["Webové stránky", "SEO", "Automatizace poptávek"],
+    services: ["Webové stránky", "UX / UI design", "SEO", "Formulář a doručení poptávek"],
     description:
-      "Samostatný web realitní kanceláře ALFA ESTATE zaměřený na jednu službu — odhad ceny nemovitosti, s formulářem, který poptávku hned posílá makléřům k provolání.",
+      "Samostatný web realitní kanceláře ALFA ESTATE, který sbírá poptávky na odhad ceny nemovitosti. Dvoukrokový formulář je pošle makléřům e-mailem k provolání.",
+    facts: [
+      { label: "Klient", value: "ALFA ESTATE V&S Partners s.r.o., realitní kancelář z Karlových Varů" },
+      { label: "Období", value: "říjen až prosinec 2026" },
+      { label: "Rozsah", value: "14 indexovatelných stránek, služby, lokality, právní stránky" },
+    ],
     challenge:
-      "Realitní kancelář ALFA ESTATE V&S Partners potřebovala samostatný web pro jednu konkrétní službu — odhad ceny nemovitosti. Měl přesně odpovídat jejich značce, dobře se umísťovat ve vyhledávačích a poptávky z formuláře posílat makléřům rovnou k provolání.",
+      "ALFA ESTATE vedou makléři Soňa Petříková a Vít Čirik s 16 lety praxe. Potřebovali samostatný web na odhad ceny nemovitosti, který sbírá poptávky a mění je v prodejní zakázky. Tržní odhad je zdarma, dědický odhad a znalecký posudek jsou placené služby. Web měl převzít značku jejich hlavního webu, mít všechny právní stránky a dát se provozovat bez placených nástrojů navíc.",
     solution:
-      "Postavil jsem responzivní web věrný vizuální identitě klienta — barvy, písmo, logo i styl tlačítek převzaté z hlavního webu — se samostatnými stránkami pro odhad bytu, domu a pozemku, dědické řízení, znalecký posudek a lokální podstránky pro jednotlivé regiony. Formulář se na stránkách služeb sám předvolí podle typu odhadu, po odeslání pošle makléřům e-mail s tlačítkem k zavolání (odesílání přes Resend z vlastní ověřené domény) a web obsahuje kompletní GDPR a cookie řešení včetně možnosti schovat ho před vyhledávači, dokud nebyl spuštěný.",
+      "Postavil jsem rychlý statický web, kde se texty, tým, FAQ i formulář upravují v jednom konfiguračním souboru a který běží zdarma na Vercelu. První kolo vzniklo podle značky hlavního webu klienta, v prosinci jsem web podle nového zadání sladil s druhým webem kanceláře, Pronájmy Západ.",
+    layers: [
+      {
+        title: "Web a značka",
+        text: "Barvy, logo a patička vycházejí z hlavního webu klienta. Ve druhém kole přišly serifové nadpisy, paleta navy, zlatá a krémová, časová osa místo číslovaných kruhů, karty služeb s výraznou nabídkou zdarma a dlaždice lokalit. Písmo je hostované přímo na webu, bez Google Fonts, kvůli GDPR a rychlosti.",
+      },
+      {
+        title: "Formulář",
+        text: "Dvoukrokový. První krok je povinný (služba, typ nemovitosti, adresa, jméno, telefon, souhlas) a jde odeslat samostatně. Druhý krok je nepovinný a doplňuje e-mail, dispozici, plochu, stav a poznámku. Pole se přizpůsobují: dispozice se ptá jen u bytu, spisová značka jen u dědictví. Odkaz s typem služby formulář sám předvybere.",
+      },
+      {
+        title: "SEO a lokální přítomnost",
+        text: "Každá stránka má vlastní titulek a popis, strukturovaná data (firma, služby, často kladené otázky), drobečkovou navigaci a sitemapu. Tři stránky lokalit, jednotné jméno, adresa a telefon všude a vzájemné odkazy mezi službami a lokalitami. Vyhledávací AI asistenti mohou web číst, roboty sbírající data pro trénování modelů jsem zakázal.",
+      },
+      {
+        title: "Doručení poptávek",
+        text: "Poptávku ověří serverová funkce (ochrana proti spamu bez captchy, kontrola souhlasu a polí) a pošle makléřům e-mail. Automatické testy hlídají odesílání formuláře i kvalitu webu: rozbité odkazy, délky titulků, duplicity, nadpisy i rozměry obrázků.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Zdarma a placené oddělené jasně",
+        text: "Tržní odhad zůstal zdarma. Dědický odhad a znalecký posudek jsou placené a cena se sděluje předem. Rozdíl je vidět na kartách služeb, ve FAQ i v podmínkách používání.",
+      },
+      {
+        title: "E-mail ve formuláři je nepovinný",
+        text: "Makléři se klientům ozývají telefonem, takže e-mail zbytečně odrazuje. Každé povinné pole navíc snižuje počet lidí, kteří formulář dokončí.",
+      },
+      {
+        title: "Žádné placené nástroje navíc",
+        text: "Celé řešení jde provozovat zdarma. Poptávky chodí e-mailem přes Resend a automatizaci přes Make jsem nechal připravenou jako pozdější krok.",
+      },
+      {
+        title: "Chyby až při pokračování",
+        text: "Při testování se ukázalo, že chyba zobrazená po opuštění pole posune rozložení a spolkne klik na souhlas. Chyby se proto ukazují až při pokračování a po opravě zmizí hned.",
+      },
+    ],
+    next: [
+      "Měření návštěvnosti a toho, kolik lidí formulář dokončí",
+      "Automatické doručení poptávek přes Make z firemní schránky",
+      "Vlastní fotografie lokalit a reference klientů",
+    ],
     image: "/projects/alfa-estate/hero.webp",
     gallery: [
       { src: "/projects/alfa-estate/cisla-a-proces.webp", alt: "Čísla kanceláře a průběh odhadu ve třech krocích", device: "desktop" },
