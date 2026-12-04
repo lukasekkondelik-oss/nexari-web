@@ -82,7 +82,13 @@ export default function PrivacyPolicyPage() {
               infrastruktury, na které web běží, může standardně ukládat základní provozní záznamy (např. IP adresu,
               typ prohlížeče, čas požadavku) po dobu nezbytnou pro zajištění bezpečnosti a provozu webu.
             </p>
-            <p>Žádné jiné osobní údaje (např. z analytických nebo marketingových nástrojů) tento web nezískává — viz stránka <Link href="/cookies" className="underline-signature text-fg-primary">Cookies</Link>.</p>
+            <p>
+              <strong className="text-fg-primary">Měření návštěvnosti.</strong> Web používá službu Vercel Web
+              Analytics, která bez cookies a bez ukládání identifikátorů ve vašem prohlížeči zaznamenává anonymizované
+              statistiky zobrazení stránek (navštívená stránka, odkaz, ze kterého jste přišli, země, typ zařízení,
+              prohlížeč a operační systém). Tyto statistiky nejsou spojovány s údaji z formuláře.
+            </p>
+            <p>Žádné jiné osobní údaje (např. z marketingových nebo reklamních nástrojů) tento web nezískává — viz stránka <Link href="/cookies" className="underline-signature text-fg-primary">Cookies</Link>.</p>
           </Section>
 
           <Section title="4. Účel a právní titul zpracování">
@@ -90,6 +96,10 @@ export default function PrivacyPolicyPage() {
               <li>
                 Vyřízení vaší poptávky a komunikace o možné spolupráci — na základě jednání o uzavření smlouvy a
                 oprávněného zájmu správce reagovat na došlé dotazy (čl. 6 odst. 1 písm. b) a f) GDPR).
+              </li>
+              <li>
+                Měření návštěvnosti a zlepšování webu pomocí anonymizovaných statistik — na základě oprávněného zájmu
+                správce (čl. 6 odst. 1 písm. f) GDPR).
               </li>
               <li>
                 V případě uzavření spolupráce plnění smlouvy a souvisejících zákonných povinností, zejména účetních a

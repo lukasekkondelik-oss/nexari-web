@@ -24,9 +24,15 @@ export default function CookiesPage() {
           <p>
             Tento web aktuálně{" "}
             <strong className="text-fg-primary">nepoužívá žádné analytické ani marketingové cookies</strong> a
-            neobsahuje žádné sledovací nástroje (např. Google Analytics, Meta Pixel, Google Tag Manager, Hotjar,
-            Microsoft Clarity apod.). Nesbírám tak žádná data o vašem chování na webu pro účely měření návštěvnosti
-            ani cílení reklamy.
+            neobsahuje reklamní ani sledovací nástroje (např. Google Analytics, Meta Pixel, Google Tag Manager,
+            Hotjar, Microsoft Clarity apod.). Nesbírám žádná data pro cílení reklamy.
+          </p>
+          <p>
+            Pro základní přehled o návštěvnosti využívám službu Vercel Web Analytics. Ta{" "}
+            <strong className="text-fg-primary">neukládá do vašeho prohlížeče žádné cookies</strong>, nesleduje vás
+            napříč weby a zaznamenává pouze anonymizované statistiky zobrazení stránek, například navštívenou
+            stránku, odkud návštěvník přišel, zemi, typ zařízení, prohlížeč a operační systém. Tato data mi slouží
+            k pochopení, které části webu fungují, a nejsou spojována s údaji z kontaktního formuláře.
           </p>
           <p>
             Vzhledem k tomu web v tuto chvíli nepotřebuje zobrazovat souhlas s cookies (cookie lištu) — protože žádné
@@ -38,8 +44,8 @@ export default function CookiesPage() {
             se o sledovací cookies ve vašem prohlížeči.
           </p>
           <p>
-            Pokud v budoucnu na web doplním analytické nebo marketingové nástroje, tato stránka bude aktualizována a
-            před uložením jakýchkoliv nepotřebných cookies vás nejprve požádám o souhlas prostřednictvím cookie
+            Pokud v budoucnu na web doplním nástroje, které ukládají cookies nebo sledují návštěvníky, tato stránka bude
+            aktualizována a před uložením jakýchkoliv nepotřebných cookies vás nejprve požádám o souhlas prostřednictvím cookie
             lišty, kterou budete moci stejně snadno odmítnout jako přijmout a své rozhodnutí kdykoliv později změnit.
           </p>
           <p>
