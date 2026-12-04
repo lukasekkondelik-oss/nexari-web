@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { X_COLOR, X_POINTS, X_VIEWBOX } from "@/lib/brand/x-mark";
 
 interface LogoProps {
   className?: string;
@@ -16,31 +17,17 @@ export function Logo({ className, variant = "full", title = "Nexari" }: LogoProp
   if (variant === "mark") {
     return (
       <svg
-        viewBox="0 0 88 88"
-        className={cn("h-8 w-8", className)}
+        viewBox={X_VIEWBOX}
+        className={cn("h-8 w-auto", className)}
         role="img"
         aria-label={title}
       >
         <title>{title}</title>
-        <defs>
-          <linearGradient id="nexari-mark-grad" x1="0" y1="0" x2="0.25" y2="1">
-            <stop offset="0%" stopColor="#9FF5E0" />
-            <stop offset="55%" stopColor="#5FD9B8" />
-            <stop offset="100%" stopColor="#3FBFA0" />
-          </linearGradient>
-        </defs>
-        <text
-          x="44"
-          y="47"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontFamily="var(--font-montserrat), system-ui, sans-serif"
-          fontWeight={900}
-          fontSize="88"
-          fill="url(#nexari-mark-grad)"
-        >
-          X
-        </text>
+        <g fill={X_COLOR}>
+          {X_POINTS.map((points) => (
+            <polygon key={points} points={points} />
+          ))}
+        </g>
       </svg>
     );
   }

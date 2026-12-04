@@ -1,12 +1,11 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { X_ASPECT, X_BG, X_COLOR, X_POINTS, X_VIEWBOX } from "@/lib/brand/x-mark";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-export default async function AppleIcon() {
-  const montserrat900 = await readFile(join(process.cwd(), "public/fonts/montserrat-900.ttf"));
+export default function AppleIcon() {
+  const markWidth = 112;
 
   return new ImageResponse(
     (
@@ -14,25 +13,19 @@ export default async function AppleIcon() {
         style={{
           width: 180,
           height: 180,
-          background: "#003249",
+          background: X_BG,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            fontFamily: "Montserrat",
-            fontWeight: 900,
-            fontSize: 130,
-            color: "#5FD9B8",
-          }}
-        >
-          X
-        </div>
+        <svg width={markWidth} height={markWidth / X_ASPECT} viewBox={X_VIEWBOX}>
+          {X_POINTS.map((points) => (
+            <polygon key={points} points={points} fill={X_COLOR} />
+          ))}
+        </svg>
       </div>
     ),
-    { ...size, fonts: [{ name: "Montserrat", data: montserrat900, weight: 900, style: "normal" }] }
+    size
   );
 }
