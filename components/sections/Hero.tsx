@@ -8,7 +8,7 @@ export function Hero() {
   // Do hero patří dva nejsilnější projekty: web s dvoukrokovým formulářem a aplikace.
   const withImage = getFeaturedProjects().filter((p) => p.image);
   const pick = (slug: string) => withImage.find((p) => p.slug === slug);
-  const primary = pick("alfa-estate-odhad-nemovitosti") ?? withImage[0];
+  const primary = pick("pronajmy-zapad") ?? withImage[0];
   const secondary = pick("nexdeals-crm") ?? withImage.find((p) => p !== primary);
 
   return (

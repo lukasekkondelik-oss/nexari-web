@@ -53,6 +53,73 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    slug: "pronajmy-zapad",
+    title: "Regionální portál pronájmů s napojením na realitní software",
+    client: "ALFA ESTATE V&S Partners",
+    category: "Reality",
+    type: "Web s automatizací a napojením na software",
+    year: 2026,
+    services: ["Webové stránky", "UX / UI design", "Integrace s realitním softwarem", "Automatizace", "SEO"],
+    description:
+      "Portál Pronájmy Západ pro realitní kancelář z Karlových Varů. Nabídky si sám bere z realitního softwaru, majitelé posílají podklady včetně fotek z telefonu a každá poptávka spustí automatický tok k makléři.",
+    facts: [
+      { label: "Klient", value: "ALFA ESTATE V&S Partners, realitní kancelář, Karlovy Vary" },
+      { label: "Realizace", value: "22. 10. až 4. 12. 2026, necelých sedm týdnů kalendářně, většinu času zabralo čekání na podklady a na dodavatele softwaru" },
+      { label: "Rozsah", value: "Web, formulář s fotkami, administrace podkladů, automatizace, napojení na realitní software, SEO, GDPR, dokumentace pro předání" },
+      { label: "Technologie", value: "Statický web v Pythonu, Vercel, Supabase (EU), Make, Cloudflare Turnstile" },
+    ],
+    challenge:
+      "Kancelář měla hlavní web a realitní software, ale chyběl jí web zaměřený přímo na majitele, kteří chtějí pronajímat, a na nájemce, kteří hledají byt v regionu. Zveřejnit nabídku znamenalo práci na dvou místech, software a web, a poptávky se zachytávaly ručně, bez jednotného procesu.",
+    solution:
+      "Postavil jsem portál, který si nabídky bere sám ze softwaru kanceláře, takže makléři nic nepřepisují. Majitel pošle podklady formulářem i s fotkami z telefonu a každá poptávka spustí automatický tok: e-mail makléři, potvrzení odesílateli, záznam do tabulky a u majitelů neveřejná administrace pro makléřku. Celé to běží na statickém webu s malou serverovou částí, bez WordPressu a bez měsíčních poplatků za pluginy.",
+    layersTitle: "Řešení ve čtyřech částech",
+    layers: [
+      {
+        title: "Web, který vede majitele i nájemce",
+        text: "Úvod s krátkým příslibem, vysvětlení, co za majitele kancelář udělá, čtyři kroky spolupráce, představení lidí a fotodlaždice šesti lokalit s vlastními stránkami. Nabídky jdou filtrovat podle města a dispozice, detail má galerii, štítky Rezervováno a Pronajato, tlačítko Zavolat a formulář „Mám zájem“.",
+      },
+      {
+        title: "Formulář majitele s fotkami z telefonu",
+        text: "Dvoukrokový, v prvním kroku jen minimum povinných údajů, e-mail je záměrně nepovinný. Fotky se před odesláním zmenší přímo v prohlížeči a jdou do neveřejného úložiště. Makléřka dostane e-mail s odkazem do administrace, kde podklady třídí podle stavu, píše poznámky, stahuje všechny fotky jedním souborem a maže. Po lhůtách (1, 30 a 90 dní podle stavu) se mažou samy, aby web nehromadil osobní údaje.",
+      },
+      {
+        title: "Napojení na realitní software",
+        text: "Software sám volá web, když se nabídka změní. Web ověří, že volání je pravé, stáhne detail nabídky, namapuje pole, zpracuje fotky včetně kontroly kontrolního součtu a spustí nové sestavení. Smazaná nabídka z webu zmizí, nabídky, které se na web nemají dostat, končí tichou chybou, aby makléř neviděl zbytečnou hlášku. Celý import se musí vejít do 25 sekund, proto se fotky dokončují ve frontě.",
+      },
+      {
+        title: "Dohledatelnost, soukromí a předání",
+        text: "Kanonické adresy, sitemap, strukturovaná data, texty pro AI vyhledávání a ověření ve vyhledávačích včetně Seznamu. Mobilní Lighthouse 99, 100, 100, 100 (lokální měření před nasazením). Zásady ochrany osobních údajů napsané podle skutečného fungování, měření bez cookies a kompletní dokumentace pro předání, včetně návodu pro makléřku.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Statický web místo WordPressu",
+        text: "Pluginy pro realitní import jsou drahé a křehké, formulář s fotkami z telefonu by chtěl další pluginy a někdo by musel hlídat aktualizace. Návštěvník dostává hotový HTML soubor, žádná databáze není veřejně vystavená a jediná údržba je Vercel, Supabase a Make.",
+      },
+      {
+        title: "Přegenerování webu místo živé databáze",
+        text: "Při změně nabídky se web sestaví znovu. Za cenu zhruba minutového zpoždění je rychlý a má minimální útočnou plochu. U pronájmů je to víc než dost.",
+      },
+      {
+        title: "Formulář nejde přímo do Make",
+        text: "Odeslání jde přes vlastní serverovou funkci, takže adresa automatizace není veřejná a dá se chránit před spamem. Cloudflare Turnstile se ukáže jen když je potřeba, k tomu honeypot, časová past a limit odeslání. Texty e-mailů si klientka upraví v Make sama, bez programátora.",
+      },
+      {
+        title: "Skutečná data před dokumentací",
+        text: "První skutečný export ukázal věci, které by dokumentace neprozradila: plocha v názvu neodpovídala užitné ploše, datum dostupnosti byl občas v minulosti nebo překlep, a lokalita přicházela jako název okresu. Podle toho se změnilo mapování a nabídky se řadí pod správné okresní město.",
+      },
+    ],
+    result:
+      "Portál je nasazený na ostré doméně a zkouška se skutečnou nabídkou prošla: pronájem se objevil na webu, prodej skončil kontrolovanou tichou chybou. Makléři nabídky nepřepisují a každá poptávka od majitele i zájemce má jasnou cestu. Návštěvnost, počet poptávek ani pozice ve vyhledávání zatím neměřím, doplním je až budou data.",
+    image: "/projects/pronajmy-zapad/hero.webp",
+    gallery: [
+      { src: "/projects/pronajmy-zapad/pro-majitele.webp", alt: "Sekce Pro majitele, co za majitele kancelář udělá", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/jak-to-probiha.webp", alt: "Čtyři kroky spolupráce s majitelem", device: "desktop" },
+    ],
+    url: "https://pronajmyzapad.cz/",
+    featured: true,
+  },
+  {
     slug: "alfa-estate-odhad-nemovitosti",
     title: "Web pro odhad ceny nemovitosti",
     client: "ALFA ESTATE V&S Partners",
