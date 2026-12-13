@@ -115,6 +115,11 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/pronajmy-zapad/pro-majitele.webp", alt: "Sekce Pro majitele, co za majitele kancelář udělá", device: "desktop" },
       { src: "/projects/pronajmy-zapad/jak-to-probiha.webp", alt: "Čtyři kroky spolupráce s majitelem", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/administrace.webp", alt: "Neveřejná administrace podkladů od majitelů se stavy a lhůtou automatického smazání", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/lokalita-karlovy-vary.webp", alt: "Stránka lokality Karlovy Vary s hlavičkou z fotky města", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/nabidky-lokalita.webp", alt: "Aktuální nabídky pronájmu v dané lokalitě, načtené z realitního softwaru", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/faq-lokalita.webp", alt: "Výzva k vložení nemovitosti a časté dotazy v lokalitě", device: "desktop" },
+      { src: "/projects/pronajmy-zapad/dalsi-lokality.webp", alt: "Fotodlaždice dalších lokalit s odkazy na jejich stránky", device: "desktop" },
     ],
     url: "https://pronajmyzapad.cz/",
     featured: true,
