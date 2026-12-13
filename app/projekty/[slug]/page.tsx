@@ -159,6 +159,40 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </section>
             )}
 
+            {project.automations && (
+              <section className="mt-16 border-t border-line-subtle pt-16">
+                <h2 className="text-display-sm font-bold text-fg-primary">{project.automations.title}</h2>
+                {project.automations.intro && (
+                  <p className="mt-4 max-w-3xl text-base leading-relaxed text-fg-secondary">{project.automations.intro}</p>
+                )}
+                <div className="mt-10 space-y-10">
+                  {project.automations.flows.map((flow) => (
+                    <div key={flow.name}>
+                      <h3 className="text-lg font-bold text-fg-primary">{flow.name}</h3>
+                      <ol className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
+                        {[flow.trigger, ...flow.steps].map((step, i) => (
+                          <li key={step} className="flex flex-col lg:flex-1 lg:flex-row lg:items-stretch">
+                            <div
+                              className={`flex-1 rounded-xl border px-5 py-4 text-sm leading-relaxed ${
+                                i === 0
+                                  ? "border-dodger/50 bg-dodger/10 text-fg-primary"
+                                  : "border-line-subtle bg-bg-elevated text-fg-secondary"
+                              }`}
+                            >
+                              {step}
+                            </div>
+                            {i < flow.steps.length && (
+                              <span aria-hidden className="mx-auto h-4 w-px bg-line-strong lg:mx-0 lg:h-px lg:w-6 lg:self-center" />
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {project.decisions && project.decisions.length > 0 && (
               <section className="mt-16 border-t border-line-subtle pt-16">
                 <h2 className="text-display-sm font-bold text-fg-primary">Klíčová rozhodnutí</h2>

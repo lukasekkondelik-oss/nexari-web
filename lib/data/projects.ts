@@ -32,6 +32,12 @@ export interface Project {
   layersTitle?: string;
   /** Case study — how the solution is built, split into layers. */
   layers?: { title: string; text: string }[];
+  /** Case study — automation flows shown as step chains. */
+  automations?: {
+    title: string;
+    intro?: string;
+    flows: { name: string; trigger: string; steps: string[] }[];
+  };
   /** Case study — key decisions and why they were made. */
   decisions?: { title: string; text: string }[];
   /** Case study — honest list of what comes next. */
@@ -91,6 +97,23 @@ export const projects: Project[] = [
         text: "Kanonické adresy, sitemap, strukturovaná data, texty pro AI vyhledávání a ověření ve vyhledávačích včetně Seznamu. Mobilní Lighthouse 99, 100, 100, 100 (lokální měření před nasazením). Zásady ochrany osobních údajů napsané podle skutečného fungování, měření bez cookies a kompletní dokumentace pro předání, včetně návodu pro makléřku.",
       },
     ],
+    automations: {
+      title: "Automatizace v Make",
+      intro:
+        "Dva scénáře, které klientka vidí a umí upravit sama. Texty e-mailů, podpis i podmínky pro prázdná pole se mění v Make, bez programátora. Formuláře do nich neposílají data přímo, ale přes vlastní serverovou funkci.",
+      flows: [
+        {
+          name: "Mám zájem o prohlídku",
+          trigger: "Zájemce odešle formulář u nabídky",
+          steps: ["E-mail makléři", "Potvrzení odesílateli", "Řádek do Google tabulky"],
+        },
+        {
+          name: "Podklady od majitele",
+          trigger: "Majitel odešle formulář s fotkami",
+          steps: ["E-mail makléřce s odkazem do administrace", "Záznam do Google tabulky", "Potvrzení odesílateli, pokud zadal e-mail"],
+        },
+      ],
+    },
     decisions: [
       {
         title: "Statický web místo WordPressu",
