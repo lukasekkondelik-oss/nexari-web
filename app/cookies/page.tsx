@@ -28,10 +28,12 @@ export default function CookiesPage() {
             Hotjar, Microsoft Clarity apod.). Nesbírám žádná data pro cílení reklamy.
           </p>
           <p>
-            Pro základní přehled o návštěvnosti využívám službu Vercel Web Analytics. Ta{" "}
-            <strong className="text-fg-primary">neukládá do vašeho prohlížeče žádné cookies</strong>, nesleduje vás
-            napříč weby a zaznamenává pouze anonymizované statistiky zobrazení stránek, například navštívenou
-            stránku, odkud návštěvník přišel, zemi, typ zařízení, prohlížeč a operační systém. Tato data mi slouží
+            Pro základní přehled o návštěvnosti a rychlosti webu využívám služby Vercel Web Analytics a Vercel Speed
+            Insights. Ty{" "}
+            <strong className="text-fg-primary">neukládají do vašeho prohlížeče žádné cookies</strong>, nesledují vás
+            napříč weby a zaznamenávají pouze anonymizované statistiky zobrazení stránek, například navštívenou
+            stránku, odkud návštěvník přišel, zemi, typ zařízení, prohlížeč a operační systém, a technické údaje o
+            rychlosti načítání stránek. Tato data mi slouží
             k pochopení, které části webu fungují, a nejsou spojována s údaji z kontaktního formuláře.
           </p>
           <p>

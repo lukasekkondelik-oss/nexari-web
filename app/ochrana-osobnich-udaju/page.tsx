@@ -83,10 +83,10 @@ export default function PrivacyPolicyPage() {
               typ prohlížeče, čas požadavku) po dobu nezbytnou pro zajištění bezpečnosti a provozu webu.
             </p>
             <p>
-              <strong className="text-fg-primary">Měření návštěvnosti.</strong> Web používá službu Vercel Web
-              Analytics, která bez cookies a bez ukládání identifikátorů ve vašem prohlížeči zaznamenává anonymizované
+              <strong className="text-fg-primary">Měření návštěvnosti.</strong> Web používá služby Vercel Web
+              Analytics a Vercel Speed Insights, které bez cookies a bez ukládání identifikátorů ve vašem prohlížeči zaznamenává anonymizované
               statistiky zobrazení stránek (navštívená stránka, odkaz, ze kterého jste přišli, země, typ zařízení,
-              prohlížeč a operační systém). Tyto statistiky nejsou spojovány s údaji z formuláře.
+              prohlížeč a operační systém) a technické údaje o rychlosti načítání stránek. Tyto statistiky nejsou spojovány s údaji z formuláře.
             </p>
             <p>Žádné jiné osobní údaje (např. z marketingových nebo reklamních nástrojů) tento web nezískává — viz stránka <Link href="/cookies" className="underline-signature text-fg-primary">Cookies</Link>.</p>
           </Section>
