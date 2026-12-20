@@ -281,6 +281,7 @@ export const projects: Project[] = [
       "Nové nemovitosti, změny cen i fotek se na webu objevují samy, bez exportů a ručního kopírování. Každá nemovitost má stejně kvalitní stránku s galerií, mapou a popisem, bez ohledu na to, kolik jich makléřka zrovna nabízí.",
     image: "/projects/realitni-makelka/hero.webp",
     gallery: [
+      { src: "/projects/realitni-makelka/odhad.webp", alt: "Odhad nemovitosti na pět kroků, krok 1: typ nemovitosti", device: "desktop" },
       { src: "/projects/realitni-makelka/sluzby.webp", alt: "Přehled služeb — co klient právě řeší", device: "desktop" },
       { src: "/projects/realitni-makelka/proc-romana.webp", alt: "Sekce Proč Romana se čtyřmi pilíři důvěry", device: "desktop" },
       { src: "/projects/realitni-makelka/o-mne.webp", alt: "Sekce O mně s fotografií makléřky", device: "desktop" },
